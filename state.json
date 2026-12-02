@@ -143,6 +143,24 @@
   "price": "140.00",
   "url": "https://skylrk.com/products/sweats-cave?variant=45393875239091"
  },
+ "45447734132915": {
+  "available": false,
+  "name": "JUICE \u2013 SUPER BLUE",
+  "price": "60.00",
+  "url": "https://skylrk.com/products/juice-i?variant=45447734132915"
+ },
+ "45447734165683": {
+  "available": false,
+  "name": "JUICE \u2013 FROG",
+  "price": "60.00",
+  "url": "https://skylrk.com/products/juice-i?variant=45447734165683"
+ },
+ "45447734198451": {
+  "available": false,
+  "name": "JUICE \u2013 POWDER",
+  "price": "60.00",
+  "url": "https://skylrk.com/products/juice-i?variant=45447734198451"
+ },
  "45671033372851": {
   "available": false,
   "name": "DOMO (S) - FROG \u2013 FROG",
@@ -256,5 +274,11 @@
   "name": "LIGHTNING CHARGING CABLE \u2013 POWDER",
   "price": "20.00",
   "url": "https://skylrk.com/products/lightning-charging-cable?variant=46563323642035"
+ },
+ "46565528535219": {
+  "available": false,
+  "name": "JUICE \u2013 FACTORY",
+  "price": "60.00",
+  "url": "https://skylrk.com/products/juice-i?variant=46565528535219"
  }
 }
