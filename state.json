@@ -1,27 +1,291 @@
 {
  "45447734132915": {
-  "available": false,
+  "available": true,
   "name": "JUICE \u2013 SUPER BLUE",
   "price": "60.00",
   "url": "https://skylrk.com/products/juice-i?variant=45447734132915"
  },
  "45447734165683": {
-  "available": false,
+  "available": true,
   "name": "JUICE \u2013 FROG",
   "price": "60.00",
   "url": "https://skylrk.com/products/juice-i?variant=45447734165683"
  },
  "45447734198451": {
-  "available": false,
+  "available": true,
   "name": "JUICE \u2013 POWDER",
   "price": "60.00",
   "url": "https://skylrk.com/products/juice-i?variant=45447734198451"
  },
  "45671033372851": {
-  "available": false,
+  "available": true,
   "name": "DOMO (S) \u2013 FROG",
   "price": "99.00",
   "url": "https://skylrk.com/products/domo?variant=45671033372851"
+ },
+ "45671094321331": {
+  "available": true,
+  "name": "JUICE \u2013 CHALK",
+  "price": "60.00",
+  "url": "https://skylrk.com/products/juice-i-1?variant=45671094321331"
+ },
+ "45671099334835": {
+  "available": true,
+  "name": "JUICE \u2013 MELON",
+  "price": "60.00",
+  "url": "https://skylrk.com/products/juice-i-2?variant=45671099334835"
+ },
+ "45827205202099": {
+  "available": false,
+  "name": "SUNKEN SNEAKER - MUSHROOM \u2013 MUSHROOM / M 4 / W 5",
+  "price": "160.00",
+  "url": "https://skylrk.com/products/sunken-sneaker-mushroom?variant=45827205202099"
+ },
+ "45827205234867": {
+  "available": false,
+  "name": "SUNKEN SNEAKER - MUSHROOM \u2013 MUSHROOM / M 5 / W 6",
+  "price": "160.00",
+  "url": "https://skylrk.com/products/sunken-sneaker-mushroom?variant=45827205234867"
+ },
+ "45827205267635": {
+  "available": false,
+  "name": "SUNKEN SNEAKER - MUSHROOM \u2013 MUSHROOM / M 6 / W 7",
+  "price": "160.00",
+  "url": "https://skylrk.com/products/sunken-sneaker-mushroom?variant=45827205267635"
+ },
+ "45827205300403": {
+  "available": false,
+  "name": "SUNKEN SNEAKER - MUSHROOM \u2013 MUSHROOM / M 7 / W 8",
+  "price": "160.00",
+  "url": "https://skylrk.com/products/sunken-sneaker-mushroom?variant=45827205300403"
+ },
+ "45827205333171": {
+  "available": false,
+  "name": "SUNKEN SNEAKER - MUSHROOM \u2013 MUSHROOM / M 8 / W 9",
+  "price": "160.00",
+  "url": "https://skylrk.com/products/sunken-sneaker-mushroom?variant=45827205333171"
+ },
+ "45827205365939": {
+  "available": false,
+  "name": "SUNKEN SNEAKER - MUSHROOM \u2013 MUSHROOM / M 9 / W 10",
+  "price": "160.00",
+  "url": "https://skylrk.com/products/sunken-sneaker-mushroom?variant=45827205365939"
+ },
+ "45827205398707": {
+  "available": false,
+  "name": "SUNKEN SNEAKER - MUSHROOM \u2013 MUSHROOM / M 10 / W 11",
+  "price": "160.00",
+  "url": "https://skylrk.com/products/sunken-sneaker-mushroom?variant=45827205398707"
+ },
+ "45827205431475": {
+  "available": false,
+  "name": "SUNKEN SNEAKER - MUSHROOM \u2013 MUSHROOM / M 11 / W 12",
+  "price": "160.00",
+  "url": "https://skylrk.com/products/sunken-sneaker-mushroom?variant=45827205431475"
+ },
+ "45827205464243": {
+  "available": false,
+  "name": "SUNKEN SNEAKER - MUSHROOM \u2013 MUSHROOM / M 12 / W 13",
+  "price": "160.00",
+  "url": "https://skylrk.com/products/sunken-sneaker-mushroom?variant=45827205464243"
+ },
+ "45827205497011": {
+  "available": false,
+  "name": "SUNKEN SNEAKER - MUSHROOM \u2013 MUSHROOM / M 13 / W 14",
+  "price": "160.00",
+  "url": "https://skylrk.com/products/sunken-sneaker-mushroom?variant=45827205497011"
+ },
+ "45827205529779": {
+  "available": false,
+  "name": "SUNKEN SNEAKER - MUSHROOM \u2013 MUSHROOM / M 14",
+  "price": "160.00",
+  "url": "https://skylrk.com/products/sunken-sneaker-mushroom?variant=45827205529779"
+ },
+ "45827205562547": {
+  "available": false,
+  "name": "SUNKEN SNEAKER - MUSHROOM \u2013 MUSHROOM / M 15",
+  "price": "160.00",
+  "url": "https://skylrk.com/products/sunken-sneaker-mushroom?variant=45827205562547"
+ },
+ "45827206283443": {
+  "available": false,
+  "name": "SUNKEN SNEAKER - SMOKE \u2013 SMOKE / M 4 / W 5",
+  "price": "160.00",
+  "url": "https://skylrk.com/products/sunken-sneaker-smoke?variant=45827206283443"
+ },
+ "45827206316211": {
+  "available": false,
+  "name": "SUNKEN SNEAKER - SMOKE \u2013 SMOKE / M 5 / W 6",
+  "price": "160.00",
+  "url": "https://skylrk.com/products/sunken-sneaker-smoke?variant=45827206316211"
+ },
+ "45827206348979": {
+  "available": false,
+  "name": "SUNKEN SNEAKER - SMOKE \u2013 SMOKE / M 6 / W 7",
+  "price": "160.00",
+  "url": "https://skylrk.com/products/sunken-sneaker-smoke?variant=45827206348979"
+ },
+ "45827206381747": {
+  "available": false,
+  "name": "SUNKEN SNEAKER - SMOKE \u2013 SMOKE / M 7 / W 8",
+  "price": "160.00",
+  "url": "https://skylrk.com/products/sunken-sneaker-smoke?variant=45827206381747"
+ },
+ "45827206414515": {
+  "available": false,
+  "name": "SUNKEN SNEAKER - SMOKE \u2013 SMOKE / M 8 / W 9",
+  "price": "160.00",
+  "url": "https://skylrk.com/products/sunken-sneaker-smoke?variant=45827206414515"
+ },
+ "45827206447283": {
+  "available": false,
+  "name": "SUNKEN SNEAKER - SMOKE \u2013 SMOKE / M 9 / W 10",
+  "price": "160.00",
+  "url": "https://skylrk.com/products/sunken-sneaker-smoke?variant=45827206447283"
+ },
+ "45827206480051": {
+  "available": false,
+  "name": "SUNKEN SNEAKER - SMOKE \u2013 SMOKE / M 10 / W 11",
+  "price": "160.00",
+  "url": "https://skylrk.com/products/sunken-sneaker-smoke?variant=45827206480051"
+ },
+ "45827206512819": {
+  "available": false,
+  "name": "SUNKEN SNEAKER - SMOKE \u2013 SMOKE / M 11 / W 12",
+  "price": "160.00",
+  "url": "https://skylrk.com/products/sunken-sneaker-smoke?variant=45827206512819"
+ },
+ "45827206545587": {
+  "available": false,
+  "name": "SUNKEN SNEAKER - SMOKE \u2013 SMOKE / M 12 / W 13",
+  "price": "160.00",
+  "url": "https://skylrk.com/products/sunken-sneaker-smoke?variant=45827206545587"
+ },
+ "45827206578355": {
+  "available": false,
+  "name": "SUNKEN SNEAKER - SMOKE \u2013 SMOKE / M 13 / W 14",
+  "price": "160.00",
+  "url": "https://skylrk.com/products/sunken-sneaker-smoke?variant=45827206578355"
+ },
+ "45827206611123": {
+  "available": false,
+  "name": "SUNKEN SNEAKER - SMOKE \u2013 SMOKE / M 14",
+  "price": "160.00",
+  "url": "https://skylrk.com/products/sunken-sneaker-smoke?variant=45827206611123"
+ },
+ "45827206643891": {
+  "available": false,
+  "name": "SUNKEN SNEAKER - SMOKE \u2013 SMOKE / M 15",
+  "price": "160.00",
+  "url": "https://skylrk.com/products/sunken-sneaker-smoke?variant=45827206643891"
+ },
+ "46250952392883": {
+  "available": true,
+  "name": "SUPERWEIGHT ZIP HOODIE \u2013 SEA / XS",
+  "price": "280.00",
+  "url": "https://skylrk.com/products/superweight-zip-hoodie-sea?variant=46250952392883"
+ },
+ "46250952425651": {
+  "available": true,
+  "name": "SUPERWEIGHT ZIP HOODIE \u2013 SEA / S",
+  "price": "280.00",
+  "url": "https://skylrk.com/products/superweight-zip-hoodie-sea?variant=46250952425651"
+ },
+ "46250952458419": {
+  "available": true,
+  "name": "SUPERWEIGHT ZIP HOODIE \u2013 SEA / M",
+  "price": "280.00",
+  "url": "https://skylrk.com/products/superweight-zip-hoodie-sea?variant=46250952458419"
+ },
+ "46250952491187": {
+  "available": true,
+  "name": "SUPERWEIGHT ZIP HOODIE \u2013 SEA / L",
+  "price": "280.00",
+  "url": "https://skylrk.com/products/superweight-zip-hoodie-sea?variant=46250952491187"
+ },
+ "46250952523955": {
+  "available": true,
+  "name": "SUPERWEIGHT ZIP HOODIE \u2013 SEA / XL",
+  "price": "280.00",
+  "url": "https://skylrk.com/products/superweight-zip-hoodie-sea?variant=46250952523955"
+ },
+ "46250952556723": {
+  "available": true,
+  "name": "SUPERWEIGHT ZIP HOODIE \u2013 SEA / XXL",
+  "price": "280.00",
+  "url": "https://skylrk.com/products/superweight-zip-hoodie-sea?variant=46250952556723"
+ },
+ "46250961961139": {
+  "available": true,
+  "name": "REVERSE SWEATS JOGGER \u2013 SEA / XS",
+  "price": "160.00",
+  "url": "https://skylrk.com/products/reverse-sweats-2?variant=46250961961139"
+ },
+ "46250961993907": {
+  "available": true,
+  "name": "REVERSE SWEATS JOGGER \u2013 SEA / S",
+  "price": "160.00",
+  "url": "https://skylrk.com/products/reverse-sweats-2?variant=46250961993907"
+ },
+ "46250962026675": {
+  "available": true,
+  "name": "REVERSE SWEATS JOGGER \u2013 SEA / M",
+  "price": "160.00",
+  "url": "https://skylrk.com/products/reverse-sweats-2?variant=46250962026675"
+ },
+ "46250962059443": {
+  "available": true,
+  "name": "REVERSE SWEATS JOGGER \u2013 SEA / L",
+  "price": "160.00",
+  "url": "https://skylrk.com/products/reverse-sweats-2?variant=46250962059443"
+ },
+ "46250962092211": {
+  "available": true,
+  "name": "REVERSE SWEATS JOGGER \u2013 SEA / XL",
+  "price": "160.00",
+  "url": "https://skylrk.com/products/reverse-sweats-2?variant=46250962092211"
+ },
+ "46250962124979": {
+  "available": true,
+  "name": "REVERSE SWEATS JOGGER \u2013 SEA / XXL",
+  "price": "160.00",
+  "url": "https://skylrk.com/products/reverse-sweats-2?variant=46250962124979"
+ },
+ "46250970644659": {
+  "available": true,
+  "name": "BOXER BRIEF 3-PACK \u2013 MIST,WARMSTONE,ANGEL / XS",
+  "price": "45.00",
+  "url": "https://skylrk.com/products/boxer-brief-3-pack-3?variant=46250970644659"
+ },
+ "46250973757619": {
+  "available": true,
+  "name": "BOXER BRIEF 3-PACK \u2013 MIST,WARMSTONE,ANGEL / S",
+  "price": "45.00",
+  "url": "https://skylrk.com/products/boxer-brief-3-pack-3?variant=46250973757619"
+ },
+ "46250973790387": {
+  "available": true,
+  "name": "BOXER BRIEF 3-PACK \u2013 MIST,WARMSTONE,ANGEL / M",
+  "price": "45.00",
+  "url": "https://skylrk.com/products/boxer-brief-3-pack-3?variant=46250973790387"
+ },
+ "46250973823155": {
+  "available": true,
+  "name": "BOXER BRIEF 3-PACK \u2013 MIST,WARMSTONE,ANGEL / L",
+  "price": "45.00",
+  "url": "https://skylrk.com/products/boxer-brief-3-pack-3?variant=46250973823155"
+ },
+ "46250973855923": {
+  "available": true,
+  "name": "BOXER BRIEF 3-PACK \u2013 MIST,WARMSTONE,ANGEL / XL",
+  "price": "45.00",
+  "url": "https://skylrk.com/products/boxer-brief-3-pack-3?variant=46250973855923"
+ },
+ "46250973888691": {
+  "available": false,
+  "name": "BOXER BRIEF 3-PACK \u2013 MIST,WARMSTONE,ANGEL / XXL",
+  "price": "45.00",
+  "url": "https://skylrk.com/products/boxer-brief-3-pack-3?variant=46250973888691"
  },
  "46444583846067": {
   "available": false,
@@ -54,31 +318,103 @@
   "url": "https://skylrk.com/products/in-ear-wired-earbuds-1?variant=46444588302515"
  },
  "46444593348787": {
-  "available": false,
+  "available": true,
   "name": "LED IN-EAR WIRED EARBUDS \u2013 PASTEL",
   "price": "25.00",
   "url": "https://skylrk.com/products/in-ear-wired-earbuds-2?variant=46444593348787"
  },
  "46444595806387": {
-  "available": false,
+  "available": true,
   "name": "LED IN-EAR WIRED EARBUDS \u2013 LAKE",
   "price": "25.00",
   "url": "https://skylrk.com/products/in-ear-wired-earbuds-3?variant=46444595806387"
  },
  "46444675072179": {
-  "available": false,
+  "available": true,
   "name": "DOMO (M) \u2013 FROG",
   "price": "199.00",
   "url": "https://skylrk.com/products/domo-m-frog?variant=46444675072179"
  },
+ "46463010439347": {
+  "available": true,
+  "name": "SUPERWEIGHT ZIP HOODIE \u2013 FERN / XS",
+  "price": "280.00",
+  "url": "https://skylrk.com/products/superweight-zip-hoodie-fern?variant=46463010439347"
+ },
+ "46463010898099": {
+  "available": true,
+  "name": "SUPERWEIGHT ZIP HOODIE \u2013 FERN / S",
+  "price": "280.00",
+  "url": "https://skylrk.com/products/superweight-zip-hoodie-fern?variant=46463010898099"
+ },
+ "46463010930867": {
+  "available": true,
+  "name": "SUPERWEIGHT ZIP HOODIE \u2013 FERN / M",
+  "price": "280.00",
+  "url": "https://skylrk.com/products/superweight-zip-hoodie-fern?variant=46463010930867"
+ },
+ "46463010963635": {
+  "available": true,
+  "name": "SUPERWEIGHT ZIP HOODIE \u2013 FERN / L",
+  "price": "280.00",
+  "url": "https://skylrk.com/products/superweight-zip-hoodie-fern?variant=46463010963635"
+ },
+ "46463010996403": {
+  "available": true,
+  "name": "SUPERWEIGHT ZIP HOODIE \u2013 FERN / XL",
+  "price": "280.00",
+  "url": "https://skylrk.com/products/superweight-zip-hoodie-fern?variant=46463010996403"
+ },
+ "46463011029171": {
+  "available": true,
+  "name": "SUPERWEIGHT ZIP HOODIE \u2013 FERN / XXL",
+  "price": "280.00",
+  "url": "https://skylrk.com/products/superweight-zip-hoodie-fern?variant=46463011029171"
+ },
+ "46463013355699": {
+  "available": true,
+  "name": "SUPERWEIGHT ZIP HOODIE \u2013 BERRY / XS",
+  "price": "280.00",
+  "url": "https://skylrk.com/products/superweight-zip-hoodie-berry?variant=46463013355699"
+ },
+ "46463013388467": {
+  "available": true,
+  "name": "SUPERWEIGHT ZIP HOODIE \u2013 BERRY / S",
+  "price": "280.00",
+  "url": "https://skylrk.com/products/superweight-zip-hoodie-berry?variant=46463013388467"
+ },
+ "46463013421235": {
+  "available": true,
+  "name": "SUPERWEIGHT ZIP HOODIE \u2013 BERRY / M",
+  "price": "280.00",
+  "url": "https://skylrk.com/products/superweight-zip-hoodie-berry?variant=46463013421235"
+ },
+ "46463013454003": {
+  "available": true,
+  "name": "SUPERWEIGHT ZIP HOODIE \u2013 BERRY / L",
+  "price": "280.00",
+  "url": "https://skylrk.com/products/superweight-zip-hoodie-berry?variant=46463013454003"
+ },
+ "46463013486771": {
+  "available": true,
+  "name": "SUPERWEIGHT ZIP HOODIE \u2013 BERRY / XL",
+  "price": "280.00",
+  "url": "https://skylrk.com/products/superweight-zip-hoodie-berry?variant=46463013486771"
+ },
+ "46463013519539": {
+  "available": true,
+  "name": "SUPERWEIGHT ZIP HOODIE \u2013 BERRY / XXL",
+  "price": "280.00",
+  "url": "https://skylrk.com/products/superweight-zip-hoodie-berry?variant=46463013519539"
+ },
  "46563323314355": {
-  "available": false,
+  "available": true,
   "name": "DOMO (M) \u2013 JET",
   "price": "199.00",
   "url": "https://skylrk.com/products/domo-m-jet?variant=46563323314355"
  },
  "46563323347123": {
-  "available": false,
+  "available": true,
   "name": "DOMO (M) \u2013 POWDER",
   "price": "199.00",
   "url": "https://skylrk.com/products/domo-m-powder?variant=46563323347123"
@@ -132,9 +468,81 @@
   "url": "https://skylrk.com/products/lightning-charging-cable?variant=46563323642035"
  },
  "46565528535219": {
-  "available": false,
+  "available": true,
   "name": "JUICE \u2013 FACTORY",
   "price": "60.00",
   "url": "https://skylrk.com/products/juice-i?variant=46565528535219"
+ },
+ "46639760867507": {
+  "available": true,
+  "name": "SUPERWEIGHT ZIP HOODIE \u2013 WARMSTONE / XS",
+  "price": "280.00",
+  "url": "https://skylrk.com/products/superweight-zip-hoodie?variant=46639760867507"
+ },
+ "46639760900275": {
+  "available": true,
+  "name": "SUPERWEIGHT ZIP HOODIE \u2013 WARMSTONE / S",
+  "price": "280.00",
+  "url": "https://skylrk.com/products/superweight-zip-hoodie?variant=46639760900275"
+ },
+ "46639760933043": {
+  "available": true,
+  "name": "SUPERWEIGHT ZIP HOODIE \u2013 WARMSTONE / M",
+  "price": "280.00",
+  "url": "https://skylrk.com/products/superweight-zip-hoodie?variant=46639760933043"
+ },
+ "46639760965811": {
+  "available": true,
+  "name": "SUPERWEIGHT ZIP HOODIE \u2013 WARMSTONE / L",
+  "price": "280.00",
+  "url": "https://skylrk.com/products/superweight-zip-hoodie?variant=46639760965811"
+ },
+ "46639760998579": {
+  "available": true,
+  "name": "SUPERWEIGHT ZIP HOODIE \u2013 WARMSTONE / XL",
+  "price": "280.00",
+  "url": "https://skylrk.com/products/superweight-zip-hoodie?variant=46639760998579"
+ },
+ "46639761031347": {
+  "available": true,
+  "name": "SUPERWEIGHT ZIP HOODIE \u2013 WARMSTONE / XXL",
+  "price": "280.00",
+  "url": "https://skylrk.com/products/superweight-zip-hoodie?variant=46639761031347"
+ },
+ "46639864774835": {
+  "available": true,
+  "name": "REVERSE SWEATS JOGGER \u2013 WARMSTONE / XS",
+  "price": "160.00",
+  "url": "https://skylrk.com/products/reverse-sweats-4?variant=46639864774835"
+ },
+ "46639864807603": {
+  "available": true,
+  "name": "REVERSE SWEATS JOGGER \u2013 WARMSTONE / S",
+  "price": "160.00",
+  "url": "https://skylrk.com/products/reverse-sweats-4?variant=46639864807603"
+ },
+ "46639864840371": {
+  "available": true,
+  "name": "REVERSE SWEATS JOGGER \u2013 WARMSTONE / M",
+  "price": "160.00",
+  "url": "https://skylrk.com/products/reverse-sweats-4?variant=46639864840371"
+ },
+ "46639864873139": {
+  "available": true,
+  "name": "REVERSE SWEATS JOGGER \u2013 WARMSTONE / L",
+  "price": "160.00",
+  "url": "https://skylrk.com/products/reverse-sweats-4?variant=46639864873139"
+ },
+ "46639864905907": {
+  "available": true,
+  "name": "REVERSE SWEATS JOGGER \u2013 WARMSTONE / XL",
+  "price": "160.00",
+  "url": "https://skylrk.com/products/reverse-sweats-4?variant=46639864905907"
+ },
+ "46639864938675": {
+  "available": true,
+  "name": "REVERSE SWEATS JOGGER \u2013 WARMSTONE / XXL",
+  "price": "160.00",
+  "url": "https://skylrk.com/products/reverse-sweats-4?variant=46639864938675"
  }
 }
