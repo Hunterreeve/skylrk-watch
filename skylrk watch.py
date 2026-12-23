@@ -8,6 +8,9 @@ Checks https://skylrk.com/products.json and sends a push notification when:
   - a price changes
 Optionally also when something sells out (set NOTIFY_SOLD_OUT=1).
 
+Before a new-drop or restock alert goes out, the watcher waits a few seconds
+and checks the item's own product page to make sure it is really there.
+
 Point it at another Shopify store with STORE / STORE_NAME / STATE_FILE.
 If that store is behind Shopify's "Enter store using password" page, the
 watcher just remembers it is locked and sends an alert the moment it opens.
@@ -59,6 +62,8 @@ class StoreUnreachable(Exception):
 
 
 RETRY_WAITS = (5, 15)  # seconds to wait before the 2nd and 3rd attempts
+VERIFY_WAIT = 20       # seconds to wait before double-checking an item
+VERIFY_BUDGET = 40     # max seconds to spend on double-checks in one run
 FAILS_ALERT_AT = 6     # consecutive skipped checks (~30 min) before alerting
 
 
@@ -151,6 +156,65 @@ def diff(old, new):
     return changes
 
 
+def fetch_live_variants(item):
+    """Ask the item's own product page what is in stock right now.
+
+    Returns {variant_id: available}, {} if the page is gone, or None if the
+    store didn't give a usable answer.
+    """
+    page = item["url"].split("?")[0]
+    req = urllib.request.Request(f"{page}.js?t={int(time.time())}",
+                                 headers={**HEADERS, "Cache-Control": "no-cache"})
+    try:
+        with urllib.request.urlopen(req, timeout=10) as resp:
+            data = json.loads(resp.read().decode("utf-8"))
+        return {str(v["id"]): bool(v["available"]) for v in data["variants"]}
+    except urllib.error.HTTPError as e:
+        return {} if e.code in (404, 410) else None
+    except (OSError, ValueError, KeyError, TypeError):
+        return None
+
+
+def double_check(changes, new):
+    """Drop NEW/RESTOCK changes that the live product page doesn't back up.
+
+    Rejected items are also corrected in `new`, so they are looked at again on
+    the next check. If the store won't answer, the alert is kept but labelled.
+    """
+    if not any(kind in ("NEW", "RESTOCK") for kind, _, _ in changes):
+        return changes
+    time.sleep(VERIFY_WAIT)
+    deadline = time.monotonic() + VERIFY_BUDGET
+    ids = {id(item): vid for vid, item in new.items()}
+    pages = {}
+    kept, gone = [], set()
+    for kind, item, detail in changes:
+        if kind not in ("NEW", "RESTOCK"):
+            kept.append((kind, item, detail))
+            continue
+        vid = ids[id(item)]
+        page = item["url"].split("?")[0]
+        if page not in pages:
+            pages[page] = fetch_live_variants(item) if time.monotonic() < deadline else None
+        live = pages[page]
+        if live is None:
+            kept.append((kind, item, f"{detail} (couldn't double-check)"))
+        elif kind == "NEW" and vid not in live:
+            print(f"Double-check: {item['name']} isn't on the site, no alert")
+            gone.add(vid)
+        elif item["available"] and not live.get(vid):
+            item["available"] = False
+            if kind == "NEW":
+                kept.append((kind, item, "listed (sold out)"))
+            else:
+                print(f"Double-check: {item['name']} isn't really in stock, no alert")
+        else:
+            kept.append((kind, item, detail))
+    for vid in gone:
+        del new[vid]
+    return kept
+
+
 def notify(title, message, click_url=None):
     sent = False
     if NTFY_TOPIC:
@@ -209,7 +273,7 @@ def check_once():
         print(f"Baseline saved: {len(new)} variants, {in_stock} in stock. Alerts start next check.")
         return
 
-    changes = diff(old, new)
+    changes = double_check(diff(old, new), new)
     save_state(new)
     if not changes:
         print(time.strftime("%Y-%m-%d %H:%M"), "no changes")
@@ -220,7 +284,10 @@ def check_once():
     kinds = sorted({k for k, _, _ in changes})
     title = f"{STORE_NAME} update: {', '.join(kinds)}"
     message = "\n".join(lines[:15]) + (f"\n…and {len(lines) - 15} more" if len(lines) > 15 else "")
-    click = changes[0][1]["url"] if len(changes) == 1 else STORE
+    # Open the item itself, not the homepage: new drops often aren't linked there.
+    # Prefer something that is in stock over a sold-out size or color.
+    alerts = [i for k, i, _ in changes if k in ("NEW", "RESTOCK") and i["available"]]
+    click = (alerts or [changes[0][1]])[0]["url"]
     notify(title, message, click)
 
 
