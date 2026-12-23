@@ -284,7 +284,10 @@ def check_once():
     kinds = sorted({k for k, _, _ in changes})
     title = f"{STORE_NAME} update: {', '.join(kinds)}"
     message = "\n".join(lines[:15]) + (f"\n…and {len(lines) - 15} more" if len(lines) > 15 else "")
-    click = changes[0][1]["url"] if len(changes) == 1 else STORE
+    # Open the item itself, not the homepage: new drops often aren't linked there.
+    # Prefer something that is in stock over a sold-out size or color.
+    alerts = [i for k, i, _ in changes if k in ("NEW", "RESTOCK") and i["available"]]
+    click = (alerts or [changes[0][1]])[0]["url"]
     notify(title, message, click)
 
 
