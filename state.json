@@ -35,6 +35,12 @@
   "price": "140.00",
   "url": "https://skylrk.com/products/hoodie?variant=44948606124211"
  },
+ "45262874411187": {
+  "available": true,
+  "name": "SPEED DEMON \u2013 SEA",
+  "price": "140.00",
+  "url": "https://skylrk.com/products/speed-demon?variant=45262874411187"
+ },
  "45262874443955": {
   "available": true,
   "name": "SPEED DEMON \u2013 TREE",
@@ -58,6 +64,18 @@
   "name": "JUICE \u2013 POWDER",
   "price": "60.00",
   "url": "https://skylrk.com/products/juice-i?variant=45447734198451"
+ },
+ "45623636918451": {
+  "available": true,
+  "name": "BUMP CASE \u2013 SLIME / IPHONE 17 PRO",
+  "price": "25.00",
+  "url": "https://skylrk.com/products/bump-case-slime?variant=45623636918451"
+ },
+ "45623636951219": {
+  "available": true,
+  "name": "BUMP CASE \u2013 SLIME / IPHONE 17 PRO MAX",
+  "price": "25.00",
+  "url": "https://skylrk.com/products/bump-case-slime?variant=45623636951219"
  },
  "45670960038067": {
   "available": false,
