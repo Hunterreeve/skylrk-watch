@@ -11,6 +11,8 @@ Optionally also when something sells out (set NOTIFY_SOLD_OUT=1).
 Before a new-drop or restock alert goes out, the watcher waits a few seconds
 and checks the item's own product page to make sure it is really there.
 
+Items matching a line in picks.txt get their own URGENT alert with red lights.
+
 Point it at another Shopify store with STORE / STORE_NAME / STATE_FILE.
 If that store is behind Shopify's "Enter store using password" page, the
 watcher just remembers it is locked and sends an alert the moment it opens.
@@ -28,12 +30,14 @@ Environment variables:
   DISCORD_WEBHOOK   optional Discord webhook URL
   NOTIFY_SOLD_OUT   set to 1 to also get sold-out alerts
   STATE_FILE        where to remember the last check (default: state.json)
+  PICKS_FILE        list of must-have items (default: picks.txt)
   STORE             store address (default: https://skylrk.com)
   STORE_NAME        name used in notifications (default: SKYLRK)
 """
 
 import json
 import os
+import re
 import sys
 import time
 import urllib.error
@@ -44,6 +48,9 @@ STORE = (os.environ.get("STORE", "").strip() or "https://skylrk.com").rstrip("/"
 STORE_NAME = os.environ.get("STORE_NAME", "").strip() or "SKYLRK"
 INTERVAL_SECONDS = 15 * 60
 STATE_FILE = os.environ.get("STATE_FILE", "state.json")
+PICKS_FILE = os.environ.get("PICKS_FILE", "picks.txt")
+PICKS_STORE = "https://skylrk.com"  # picks only apply to this store
+RED_LIGHTS = "\U0001F6A8" * 3
 NTFY_TOPIC = os.environ.get("NTFY_TOPIC", "").strip()
 DISCORD_WEBHOOK = os.environ.get("DISCORD_WEBHOOK", "").strip()
 NOTIFY_SOLD_OUT = os.environ.get("NOTIFY_SOLD_OUT", "0") == "1"
@@ -215,7 +222,31 @@ def double_check(changes, new):
     return kept
 
 
-def notify(title, message, click_url=None):
+def words(text):
+    """Split a name into comparable words: no case, punctuation or plurals."""
+    text = re.sub(r"\bt[\s-]?shirt", "tshirt", text.lower()).replace("gray", "grey")
+    return {w[:-1] if len(w) > 3 and w.endswith("s") else w
+            for w in re.findall(r"[a-z0-9]+", text)}
+
+
+def load_picks():
+    if STORE != PICKS_STORE:
+        return []
+    try:
+        with open(PICKS_FILE, encoding="utf-8") as f:
+            lines = [line.strip() for line in f]
+    except OSError as e:  # a missing list must never stop normal alerts
+        print("Couldn't read picks:", e)
+        return []
+    return [w for w in (words(l) for l in lines if not l.startswith("#")) if w]
+
+
+def is_pick(item, picks):
+    name = words(item["name"])
+    return any(pick <= name for pick in picks)
+
+
+def notify(title, message, click_url=None, urgent=False):
     sent = False
     if NTFY_TOPIC:
         req = urllib.request.Request(
@@ -223,7 +254,8 @@ def notify(title, message, click_url=None):
             data=message.encode("utf-8"),
             headers={
                 "Title": title.encode("ascii", "ignore").decode(),
-                "Tags": "shopping_cart",
+                # ntfy shows each rotating_light tag as a red light before the title.
+                "Tags": ",".join(["rotating_light"] * 3) if urgent else "shopping_cart",
                 "Priority": "high",
                 **({"Click": click_url} if click_url else {}),
             },
@@ -232,6 +264,8 @@ def notify(title, message, click_url=None):
         urllib.request.urlopen(req, timeout=30).close()
         sent = True
     if DISCORD_WEBHOOK:
+        if urgent:
+            title = f"{RED_LIGHTS} {title}"
         body = json.dumps({"content": f"**{title}**\n{message}"}).encode("utf-8")
         req = urllib.request.Request(
             DISCORD_WEBHOOK, data=body,
@@ -241,6 +275,22 @@ def notify(title, message, click_url=None):
         sent = True
     if not sent:
         print(f"[no notifier configured] {title}: {message}")
+
+
+def send_changes(changes, urgent=False):
+    """Send one alert covering these changes."""
+    lines = [f"{kind}: {item['name']} {detail}".strip() for kind, item, detail in changes]
+    print("\n".join(lines))
+    kinds = sorted({k for k, _, _ in changes})
+    title = f"{STORE_NAME} update: {', '.join(kinds)}"
+    if urgent:
+        title = f"URGENT: {STORE_NAME} pick {', '.join(kinds)}"
+    message = "\n".join(lines[:15]) + (f"\n…and {len(lines) - 15} more" if len(lines) > 15 else "")
+    # Open the item itself, not the homepage: new drops often aren't linked there.
+    # Prefer something that is in stock over a sold-out size or color.
+    alerts = [i for k, i, _ in changes if k in ("NEW", "RESTOCK") and i["available"]]
+    click = (alerts or [changes[0][1]])[0]["url"]
+    notify(title, message, click, urgent)
 
 
 def check_once():
@@ -264,6 +314,10 @@ def check_once():
             if len(lines) > 12:
                 message += f"\n…and {len(lines) - 12} more"
         print(message)
+        picks = load_picks()
+        hits = [("IN STOCK", i, f"${i['price']}") for i in in_stock if is_pick(i, picks)]
+        if hits:
+            send_changes(hits, urgent=True)
         notify(f"{STORE_NAME} is OPEN", message, STORE)
         return
 
@@ -279,16 +333,15 @@ def check_once():
         print(time.strftime("%Y-%m-%d %H:%M"), "no changes")
         return
 
-    lines = [f"{kind}: {item['name']} {detail}".strip() for kind, item, detail in changes]
-    print("\n".join(lines))
-    kinds = sorted({k for k, _, _ in changes})
-    title = f"{STORE_NAME} update: {', '.join(kinds)}"
-    message = "\n".join(lines[:15]) + (f"\n…and {len(lines) - 15} more" if len(lines) > 15 else "")
-    # Open the item itself, not the homepage: new drops often aren't linked there.
-    # Prefer something that is in stock over a sold-out size or color.
-    alerts = [i for k, i, _ in changes if k in ("NEW", "RESTOCK") and i["available"]]
-    click = (alerts or [changes[0][1]])[0]["url"]
-    notify(title, message, click)
+    picks = load_picks()
+    urgent, normal = [], []
+    for change in changes:
+        hit = change[0] in ("NEW", "RESTOCK") and is_pick(change[1], picks)
+        (urgent if hit else normal).append(change)
+    if urgent:
+        send_changes(urgent, urgent=True)
+    if normal:
+        send_changes(normal)
 
 
 def main():
